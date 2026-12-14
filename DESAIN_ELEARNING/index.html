@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Learning Matematika: Persamaan Linear Satu Variabel</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1e2a44;--muted:#5b6785;--card:#ffffff;
+  --ok:#157a3a;--okbg:#dcf7e5;--no:#b3261e;--nobg:#fde4e1;
+  --sec:#0f766e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:'Lexend',system-ui,sans-serif;color:var(--ink);line-height:1.65;
+  background:
+    radial-gradient(circle at 8% 20%,#ffe3b8 0,transparent 32%),
+    radial-gradient(circle at 92% 35%,#cfe3ff 0,transparent 34%),
+    radial-gradient(circle at 20% 90%,#d9f5e6 0,transparent 35%),
+    #f6f4ff;
+  background-attachment:fixed;
+}
+header{
+  position:relative;overflow:hidden;color:#fff;padding:34px 20px 24px;
+  background:linear-gradient(135deg,#0f766e 0%,#1d4ed8 55%,#7e22ce 100%);
+}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+header::before{width:220px;height:220px;right:-60px;top:-80px}
+header::after{width:140px;height:140px;right:120px;bottom:-70px;background:rgba(255,194,51,.35)}
+header .in,main{max-width:860px;margin:0 auto}
+header .in{position:relative;z-index:1}
+header h1{margin:0 0 6px;font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.25}
+header p{margin:0;opacity:.92;font-size:.95rem}
+.bar{height:9px;background:rgba(255,255,255,.25);border-radius:5px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff8a3d);border-radius:5px;transition:width .4s}
+nav{
+  position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;
+  padding:10px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid #e2e6f3;
+}
+nav button{
+  flex:0 0 auto;padding:9px 16px;border:2px solid transparent;border-radius:999px;
+  background:#eef0fa;color:var(--muted);font:inherit;font-weight:500;font-size:.92rem;cursor:pointer;white-space:nowrap;
+}
+nav button:nth-child(1){--c:#0f766e}
+nav button:nth-child(2){--c:#1d4ed8}
+nav button:nth-child(3){--c:#c2410c}
+nav button:nth-child(4){--c:#7e22ce}
+nav button:nth-child(5){--c:#be185d}
+nav button:nth-child(6){--c:#15803d}
+nav button:hover{border-color:var(--c);color:var(--c)}
+nav button[aria-selected=true]{background:var(--c);color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+main{padding:24px 16px 60px}
+section{display:none}
+section.on{display:block}
+#s0{--sec:#0f766e}
+#s1{--sec:#1d4ed8}
+#s2{--sec:#c2410c}
+#s3{--sec:#7e22ce}
+#s4{--sec:#be185d}
+#s5{--sec:#15803d}
+h2{font-size:1.45rem;margin:0 0 14px;color:var(--sec)}
+.card{
+  background:var(--card);border-radius:14px;padding:20px 22px;margin-bottom:16px;
+  border-left:7px solid var(--sec);box-shadow:0 4px 16px rgba(30,42,68,.08);
+}
+.card strong{color:var(--sec)}
+ul.obj{padding-left:20px;margin:8px 0}
+ul.obj li::marker{color:var(--sec)}
+.btn{
+  background:var(--sec);color:#fff;border:0;border-radius:10px;padding:12px 22px;
+  font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);
+  transition:transform .1s,box-shadow .1s;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.alt{background:#fff;color:var(--sec);border:2px solid var(--sec);box-shadow:none}
+button:focus-visible,select:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.flow button{
+  border:2px solid var(--c);background:#fff;color:var(--c);border-radius:999px;
+  padding:9px 18px;font:inherit;font-weight:500;cursor:pointer;
+}
+.flow button:nth-of-type(1){--c:#e11d48}
+.flow button:nth-of-type(2){--c:#ea580c}
+.flow button:nth-of-type(3){--c:#ca8a04}
+.flow button:nth-of-type(4){--c:#16a34a}
+.flow button:nth-of-type(5){--c:#2563eb}
+.flow button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.flow span{color:var(--muted);font-size:1.3rem}
+.detail h3{margin:0 0 6px;color:var(--sec);font-size:1.3rem}
+.tag{
+  display:inline-block;border-radius:999px;padding:3px 12px;font-size:.85rem;margin:3px 5px 3px 0;
+  background:#e7eeff;color:#1d4ed8;font-weight:500;
+}
+.tag:nth-child(3n+2){background:#ffe9d6;color:#c2410c}
+.tag:nth-child(3n+3){background:#e6f7ec;color:#15803d}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.pair b{background:#f1e4ff;color:#7e22ce;padding:10px 14px;border-radius:10px}
+select{
+  width:100%;padding:10px;font:inherit;border:2px solid #d8dcec;border-radius:10px;
+  background:#fff;color:var(--ink);
+}
+select.ok{border-color:var(--ok);background:var(--okbg)}
+select.no{border-color:var(--no);background:var(--nobg)}
+.opt{
+  display:block;width:100%;text-align:left;margin:9px 0;padding:13px 16px;
+  border:2px solid #d8dcec;border-radius:12px;background:#fff;color:var(--ink);
+  font:inherit;cursor:pointer;transition:transform .1s;
+}
+.opt:hover:not(:disabled){border-color:var(--sec);background:#faf8ff;transform:translateX(4px)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.fb{margin-top:12px;padding:13px 16px;border-radius:12px;font-size:.95rem}
+.fb.ok{background:var(--okbg);color:var(--ok);border-left:5px solid var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no);border-left:5px solid var(--no)}
+.q-meta{color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.score{
+  font-size:3.6rem;font-weight:700;margin:0;line-height:1.2;
+  background:linear-gradient(90deg,#be185d,#7e22ce,#1d4ed8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@media(max-width:520px){.pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>🧮 Persamaan Linear Satu Variabel</h1>
+  <p>Matematika · Belajar mandiri dengan latihan dan kuis otomatis</p>
+  <div class="bar" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="100"><i id="prog"></i></div>
+</div></header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+
+<section id="s0">
+  <h2>Mengapa materi ini perlu dipelajari?</h2>
+  <div class="card">
+    <strong>Permasalahan</strong>
+    <p>Banyak siswa menghafal langkah "pindah ruas" tanpa memahami alasannya, sehingga mudah salah tanda dan kesulitan mengubah soal cerita menjadi persamaan. Latihan di buku juga tidak memberi umpan balik langsung.</p>
+    <strong>Solusi</strong>
+    <p>Materi bertahap, soal cerita bermodel, serta latihan dan kuis dengan umpan balik otomatis.</p>
+  </div>
+  <div class="card">
+    <strong>Tujuan pembelajaran</strong>
+    <ul class="obj">
+      <li>Mengenali variabel dan persamaan linear satu variabel.</li>
+      <li>Menggunakan sifat kesetaraan untuk menyelesaikan persamaan.</li>
+      <li>Mengubah soal cerita menjadi model PLSV, lalu menyelesaikannya.</li>
+    </ul>
+    <strong>Alur belajar:</strong> Materi → Studi kasus → Latihan → Kuis.
+    <div class="row"><button class="btn" onclick="go(1)">Mulai belajar</button></div>
+  </div>
+</section>
+
+<section id="s1">
+  <h2>Materi: dari konsep sampai penerapan</h2>
+  <p>Pilih konsep untuk membaca penjelasannya. Urutannya dari dasar sampai penerapan, jadi baca dari kiri ke kanan.</p>
+  <div class="flow" id="flow"></div>
+  <div class="card detail" id="detail" aria-live="polite"></div>
+  <div class="card">
+    <strong>Dua kesalahan yang sering terjadi</strong>
+    <p><b>1. Salah tanda saat memindahkan suku.</b> Pada x + 5 = 12, kurangi kedua ruas dengan 5 sehingga x = 12 − 5. Suku yang pindah ruas berubah tanda.<br>
+    <b>2. Hanya membagi satu ruas.</b> Pada 3x = 15, kedua ruas harus dibagi 3, sehingga x = 5.</p>
+    <p><b>Cara memeriksa:</b> masukkan hasil ke persamaan awal. Jika kedua ruas bernilai sama, jawabanmu benar.</p>
+  </div>
+  <div class="row"><button class="btn" onclick="go(2)">Lanjut ke studi kasus</button></div>
+</section>
+
+<section id="s2">
+  <h2>Studi kasus: soal cerita sehari-hari</h2>
+  <p>Baca tiap situasi, pilih model matematika yang tepat beserta penyelesaiannya, lalu lihat alasannya.</p>
+  <div class="card" id="kasus"></div>
+  <div class="row"><button class="btn" onclick="go(3)">Lanjut ke latihan</button></div>
+</section>
+
+<section id="s3">
+  <h2>Latihan: pasangkan persamaan dan penyelesaiannya</h2>
+  <div class="card" id="match"></div>
+  <div class="row">
+    <button class="btn" onclick="checkMatch()">Periksa jawaban</button>
+    <button class="btn alt" onclick="renderMatch()">Ulangi</button>
+  </div>
+  <p id="matchFb" class="fb" style="display:none" aria-live="polite"></p>
+  <div class="row"><button class="btn" onclick="go(4)">Lanjut ke kuis</button></div>
+</section>
+
+<section id="s4">
+  <h2>Kuis</h2>
+  <div class="card" id="quiz"></div>
+</section>
+
+<section id="s5">
+  <h2>Tentang produk ini</h2>
+  <div class="card"><strong>Fungsi</strong>
+    <p>Membantu siswa memahami dan menyelesaikan persamaan linear satu variabel secara mandiri melalui materi bertahap, soal cerita, latihan, dan kuis dengan umpan balik langsung.</p></div>
+  <div class="card"><strong>Cara menggunakan</strong>
+    <ul class="obj"><li>Baca masalah dan tujuan pada tab Masalah.</li><li>Buka tiap konsep pada tab Materi.</li><li>Pilih model yang tepat pada Studi kasus.</li><li>Pasangkan persamaan dan penyelesaiannya pada Latihan.</li><li>Kerjakan Kuis, lalu ulangi bagian yang masih salah.</li></ul></div>
+  <div class="card"><strong>Keunggulan</strong>
+    <ul class="obj"><li>Dapat diakses lewat tautan dari HP atau komputer tanpa instalasi.</li><li>Umpan balik menjelaskan alasan jawaban, bukan hanya benar atau salah.</li><li>Menghubungkan persamaan dengan soal cerita sehari-hari.</li><li>Siswa belajar sesuai kecepatan masing-masing.</li></ul></div>
+</section>
+
+</main>
+
+<script>
+/* ====== ISI KONTEN ====== */
+const ORGAN=[
+ {n:"Variabel",f:"Huruf pengganti bilangan yang belum diketahui.",d:"Variabel biasanya ditulis dengan huruf kecil seperti x, y, atau n. Contoh: jika Ibu membeli x buah apel, maka x mewakili banyak apel yang belum kita ketahui. Dalam PLSV hanya ada satu variabel.",t:["Huruf pengganti","Nilai belum diketahui"]},
+ {n:"Persamaan",f:"Kalimat terbuka yang memakai tanda sama dengan (=).",d:"Persamaan linear satu variabel (PLSV) adalah persamaan yang hanya memiliki satu variabel dengan pangkat tertinggi 1. Bentuk umumnya ax + b = c dengan a tidak sama dengan 0. Contoh: x + 5 = 12 dan 2x − 3 = 9. Bentuk x² + 1 = 10 bukan PLSV karena pangkatnya 2.",t:["Memakai tanda =","Pangkat variabel 1","Bentuk ax + b = c"]},
+ {n:"Sifat kesetaraan",f:"Aturan agar persamaan tetap seimbang.",d:"Persamaan seperti timbangan seimbang. Jika kedua ruas ditambah, dikurangi, dikali, atau dibagi dengan bilangan yang sama (bukan nol untuk dikali atau dibagi), persamaan tetap benar. Inilah alasan di balik langkah 'pindah ruas'.",t:["Tambah/kurang sama","Kali/bagi sama","Kedua ruas"]},
+ {n:"Langkah penyelesaian",f:"Mencari nilai variabel yang membuat persamaan benar.",d:"Contoh 3x + 4 = 19. Kurangi kedua ruas dengan 4 sehingga 3x = 15. Bagi kedua ruas dengan 3 sehingga x = 5. Periksa: 3(5) + 4 = 19, benar. Jadi penyelesaiannya x = 5.",t:["Kurangi 4","Bagi 3","Periksa hasil"]},
+ {n:"Soal cerita",f:"Mengubah situasi nyata menjadi persamaan.",d:"Tiga langkah: (1) tentukan apa yang dicari dan beri nama x, (2) tulis persamaannya, (3) selesaikan dan periksa. Contoh: 5 tahun lagi umur Ali 17 tahun. Modelnya x + 5 = 17, sehingga x = 12. Jadi umur Ali sekarang 12 tahun.",t:["Misalkan x","Tulis model","Selesaikan","Periksa"]}
+];
+const PAIR=[["x + 7 = 15","x = 8"],["x − 4 = 9","x = 13"],["5x = 35","x = 7"],["2x + 3 = 11","x = 4"],["3x − 6 = 12","x = 6"]];
+const SOAL=[
+ {q:"Manakah yang merupakan persamaan linear satu variabel?",o:["2x + 5 = 11","x² + 3 = 12","x + y = 7","3x + 2"],a:0,e:"2x + 5 = 11 punya satu variabel berpangkat 1 dan tanda sama dengan. x² berpangkat 2, x + y punya dua variabel, dan 3x + 2 tidak memiliki tanda sama dengan."},
+ {q:"Penyelesaian dari x + 9 = 21 adalah ...",o:["x = 10","x = 11","x = 12","x = 30"],a:2,e:"Kurangi kedua ruas dengan 9: x = 21 − 9 = 12."},
+ {q:"Penyelesaian dari 4x = 28 adalah ...",o:["x = 6","x = 7","x = 24","x = 32"],a:1,e:"Bagi kedua ruas dengan 4: x = 28 ÷ 4 = 7."},
+ {q:"Penyelesaian dari 2x − 5 = 9 adalah ...",o:["x = 2","x = 4","x = 7","x = 14"],a:2,e:"Tambah kedua ruas dengan 5 sehingga 2x = 14. Bagi kedua ruas dengan 2 sehingga x = 7."},
+ {q:"Pada persamaan 2x + 6 = 20, jika kedua ruas dikurangi 6, hasilnya adalah ...",o:["2x = 26","2x = 14","x = 14","8x = 20"],a:1,e:"Ruas kiri 2x + 6 − 6 = 2x, ruas kanan 20 − 6 = 14. Jadi 2x = 14."}
+];
+const KASUS=[
+ {s:"Rina membeli 3 pensil berharga sama dan sebuah penghapus Rp2.000. Total yang ia bayar Rp14.000. Berapa harga satu pensil?",o:["3x + 2.000 = 14.000, sehingga x = 4.000","3x − 2.000 = 14.000, sehingga x ≈ 5.333","x + 3 = 14.000 − 2.000, sehingga x = 11.997"],a:0,e:"Misalkan harga satu pensil x. Harga 3 pensil adalah 3x, ditambah penghapus 2.000 sama dengan 14.000. Maka 3x = 12.000 dan x = 4.000. Periksa: 3 × 4.000 + 2.000 = 14.000."},
+ {s:"Umur Dito sekarang x tahun. Enam tahun lagi umurnya 19 tahun. Berapa umur Dito sekarang?",o:["x + 6 = 19, sehingga x = 13","x − 6 = 19, sehingga x = 25","6x = 19, sehingga x ≈ 3"],a:0,e:"Kata 'enam tahun lagi' berarti umur sekarang ditambah 6. Maka x + 6 = 19 dan x = 13. Periksa: 13 + 6 = 19."},
+ {s:"Pak Budi memagari kebun berbentuk persegi. Panjang pagar yang mengelilingi kebun seluruhnya 48 meter. Berapa panjang satu sisi kebun?",o:["4x = 48, sehingga x = 12","x + 4 = 48, sehingga x = 44","x² = 48, sehingga x ≈ 6,9"],a:0,e:"Keliling persegi adalah 4 kali panjang sisi, sehingga 4x = 48 dan x = 12. Periksa: 4 × 12 = 48."}
+];
+const TABS=["🎯 Masalah","📖 Materi","🧩 Studi kasus","✏️ Latihan","🏆 Kuis","ℹ️ Tentang"];
+/* ======================== */
+
+const $=id=>document.getElementById(id);
+let cur=0,done=new Set([0]);
+
+const tabs=$("tabs");
+TABS.forEach((t,i)=>{
+  const b=document.createElement("button");
+  b.textContent=t;b.role="tab";b.onclick=()=>go(i);
+  tabs.appendChild(b);
+});
+function go(i){
+  cur=i;done.add(i);
+  document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));
+  [...tabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+  setProg();window.scrollTo({top:0});
+}
+function setProg(){
+  const p=Math.round((done.size-1)/(TABS.length-1)*100);
+  $("prog").style.width=Math.min(p,100)+"%";
+  $("prog").parentNode.setAttribute("aria-valuenow",Math.min(p,100));
+}
+
+const flow=$("flow");
+ORGAN.forEach((o,i)=>{
+  if(i){const s=document.createElement("span");s.textContent="›";flow.appendChild(s)}
+  const b=document.createElement("button");
+  b.textContent=o.n;b.onclick=()=>showOrgan(i);
+  flow.appendChild(b);
+});
+function showOrgan(i){
+  const o=ORGAN[i];
+  [...flow.querySelectorAll("button")].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+  $("detail").innerHTML=`<h3>${o.n}</h3><p><b>Inti konsep:</b> ${o.f}</p><p>${o.d}</p>${o.t.map(x=>`<span class="tag">${x}</span>`).join("")}`;
+}
+showOrgan(0);
+
+function renderKasus(){
+  $("kasus").innerHTML=KASUS.map((k,i)=>`<div style="margin-bottom:22px"><div class="q-meta">Soal cerita ${i+1}</div><strong>${k.s}</strong>${k.o.map((t,j)=>`<button class="opt" data-k="${i}" onclick="pickK(${i},${j},this)">${t}</button>`).join("")}<div id="kf${i}" aria-live="polite"></div></div>`).join("");
+}
+function pickK(i,j,el){
+  const k=KASUS[i],bs=document.querySelectorAll(`[data-k="${i}"]`);
+  bs.forEach((b,x)=>{b.disabled=true;if(x===k.a)b.classList.add("ok")});
+  const r=j===k.a;if(!r)el.classList.add("no");
+  $("kf"+i).innerHTML=`<div class="fb ${r?"ok":"no"}"><b>${r?"Tepat.":"Belum tepat."}</b> ${k.e}</div>`;
+}
+renderKasus();
+
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function renderMatch(){
+  const opts=shuffle(PAIR.map(p=>p[1]));
+  $("match").innerHTML=PAIR.map((p,i)=>`<div class="pair"><b>${p[0]}</b><select id="m${i}" aria-label="Penyelesaian ${p[0]}"><option value="">Pilih penyelesaian...</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select></div>`).join("");
+  $("matchFb").style.display="none";
+}
+function checkMatch(){
+  let n=0;
+  PAIR.forEach((p,i)=>{
+    const s=$("m"+i),ok=s.value===p[1];
+    if(ok)n++;
+    s.className=s.value?(ok?"ok":"no"):"";
+  });
+  const f=$("matchFb");f.style.display="block";
+  f.className="fb "+(n===PAIR.length?"ok":"no");
+  f.textContent=n===PAIR.length
+    ?"Semua benar. Kamu sudah lancar menyelesaikan PLSV sederhana."
+    :`${n} dari ${PAIR.length} benar. Perbaiki pilihan yang bertanda merah, lalu periksa lagi.`;
+}
+renderMatch();
+
+let qi=0,score=0,answered=false;
+function renderQ(){
+  const s=SOAL[qi];answered=false;
+  $("quiz").innerHTML=`<div class="q-meta">Soal ${qi+1} dari ${SOAL.length}</div><strong>${s.q}</strong>`+
+   s.o.map((t,i)=>`<button class="opt" onclick="pick(${i})">${t}</button>`).join("")+`<div id="qfb" aria-live="polite"></div>`;
+}
+function pick(i){
+  if(answered)return;answered=true;
+  const s=SOAL[qi],btns=$("quiz").querySelectorAll(".opt");
+  btns.forEach((b,k)=>{b.disabled=true;if(k===s.a)b.classList.add("ok")});
+  const right=i===s.a;
+  if(right)score++;else btns[i].classList.add("no");
+  $("qfb").innerHTML=`<div class="fb ${right?"ok":"no"}"><b>${right?"Benar.":"Belum tepat."}</b> ${s.e}</div><div class="row"><button class="btn" onclick="next()">${qi<SOAL.length-1?"Soal berikutnya":"Lihat hasil"}</button></div>`;
+}
+function next(){qi++;qi<SOAL.length?renderQ():result()}
+function result(){
+  const p=Math.round(score/SOAL.length*100);
+  const msg=p>=80?"Pemahamanmu sudah kuat. Lanjutkan dengan materi berikutnya.":p>=60?"Cukup baik. Ulangi bagian Materi untuk soal yang masih salah.":"Pelajari lagi bagian Materi, lalu coba kuis sekali lagi.";
+  $("quiz").innerHTML=`<div class="q-meta">Hasil kuis</div><p class="score">${p}</p><p>${score} dari ${SOAL.length} soal benar. ${msg}</p><div class="row"><button class="btn" onclick="qi=0;score=0;renderQ()">Ulangi kuis</button><button class="btn alt" onclick="go(1)">Buka materi</button></div>`;
+}
+renderQ();
+go(0);
+</script>
+</body>
+</html>
